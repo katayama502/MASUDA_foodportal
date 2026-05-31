@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>店舗管理｜益田おすそわけ</title>
+  <meta name="description" content="飲食店向けの告知管理画面（プロトタイプ・手入力運用）。" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <div class="brand">
+        <span class="logo">🍳</span>
+        <div>
+          <h1>益田おすそわけ <span style="font-weight:400">店舗管理</span></h1>
+          <span class="sub">余り物の告知を登録・更新できます</span>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <a href="index.html">告知を見る</a>
+        <a href="store.html" class="active">店舗の方はこちら</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice">
+      ⚙️ これは<strong>プロトタイプ（手入力運用）</strong>です。データはこの端末のブラウザ内にのみ保存されます。
+      本番運用ではログイン認証と Firebase 接続に切り替えます。
+    </div>
+
+    <div class="admin-layout">
+      <!-- 告知の登録フォーム -->
+      <section class="panel">
+        <h2>📝 余り物の告知を登録する</h2>
+        <form id="offerForm">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="storeSelect">店舗</label>
+              <select id="storeSelect" required></select>
+              <span class="hint">店舗がない場合は下の「店舗を追加」から登録してください。</span>
+            </div>
+
+            <div class="field full">
+              <label for="title">商品名 *</label>
+              <input type="text" id="title" placeholder="例）日替わり弁当（から揚げ）" required />
+            </div>
+
+            <div class="field full">
+              <label for="description">ひとこと説明</label>
+              <textarea id="description" placeholder="例）多めに作りすぎました。数量限定です。"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="originalPrice">通常価格（円）</label>
+              <input type="number" id="originalPrice" min="0" step="10" placeholder="650" />
+            </div>
+            <div class="field">
+              <label for="price">販売価格（円）*</label>
+              <input type="number" id="price" min="0" step="10" placeholder="350" required />
+            </div>
+
+            <div class="field">
+              <label for="quantity">数量 *</label>
+              <input type="number" id="quantity" min="0" step="1" placeholder="5" required />
+            </div>
+            <div class="field">
+              <label>受取時間</label>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <input type="time" id="pickupFrom" style="flex:1" />
+                <span>〜</span>
+                <input type="time" id="pickupTo" style="flex:1" />
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px; display:flex; gap:10px;">
+            <button type="submit" class="btn btn-primary">＋ この内容で告知する</button>
+            <button type="button" class="btn btn-ghost" id="resetFormBtn">クリア</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 店舗の追加 -->
+      <section class="panel">
+        <h2>🏪 店舗を追加する</h2>
+        <form id="storeForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="newStoreName">店舗名 *</label>
+              <input type="text" id="newStoreName" placeholder="例）益田食堂 いろり" required />
+            </div>
+            <div class="field">
+              <label for="newStoreArea">エリア</label>
+              <select id="newStoreArea"></select>
+            </div>
+            <div class="field full">
+              <label for="newStoreTel">電話番号</label>
+              <input type="text" id="newStoreTel" placeholder="0856-00-0000" />
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <button type="submit" class="btn btn-outline">＋ 店舗を登録</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 登録済みの告知一覧 -->
+      <section class="panel">
+        <h2>📋 登録済みの告知（在庫管理）</h2>
+        <p class="hint" style="margin-top:-6px">「1つ売れた」で在庫を1減らせます。在庫が0になると自動で<strong>売り切れ</strong>表示になり、閲覧ページに即反映されます。</p>
+        <div class="admin-list" id="adminList"></div>
+      </section>
+
+      <section class="panel" style="background:#fbfbfb">
+        <h2 style="color:var(--muted)">🧪 プロトタイプ操作</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="resetAllBtn">サンプルデータに戻す（全リセット）</button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>益田おすそわけ ｜ 店舗管理（プロトタイプ版）</p>
+  </footer>
+
+  <script src="assets/js/store-data.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

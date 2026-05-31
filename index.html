@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>益田おすそわけ｜益田市の飲食店 おトクな余り物情報</title>
+  <meta name="description" content="島根県益田市の飲食店から、その日に余ったお料理をおトクな価格でお知らせ。ログイン不要で誰でも閲覧できます。" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <div class="brand">
+        <span class="logo">🍚</span>
+        <div>
+          <h1>益田おすそわけ</h1>
+          <span class="sub">島根県益田市 ｜ 飲食店の"余り物"おトク情報</span>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <a href="index.html" class="active">告知を見る</a>
+        <a href="store.html">店舗の方はこちら</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>🌿 今日、お店で余っている美味しいものを、おトクに。</h2>
+      <p>
+        益田市内の飲食店が「本日この商品が余っています」とお知らせします。
+        その日に買いに行ける方は、通常よりおトクな価格で購入できます。
+        <strong>ログイン不要</strong>でどなたでも閲覧でき、売り切れ次第すぐに反映されます。
+      </p>
+    </section>
+
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="🔍 店名・商品名で探す" />
+      <select id="areaFilter" aria-label="エリアで絞り込み"></select>
+      <label class="check">
+        <input type="checkbox" id="availableOnly" checked />
+        販売中のみ
+      </label>
+      <span class="count-badge" id="countBadge"></span>
+    </div>
+
+    <div class="grid" id="offerGrid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p><span class="live-dot"></span>情報はリアルタイムで更新されます（プロトタイプ版）</p>
+    <p>益田おすそわけ ｜ 食品ロスを減らし、地域のみんなが美味しく食べられる循環を。</p>
+  </footer>
+
+  <script src="assets/js/store-data.js"></script>
+  <script src="assets/js/public.js"></script>
+</body>
+</html>
