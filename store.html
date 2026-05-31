@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>店舗管理｜益田おすそわけ</title>
+  <meta name="description" content="飲食店向けの告知管理画面（プロトタイプ・手入力運用）。余り物の告知登録・在庫管理ができます。" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#2e7d32" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">🍳</span>
+        <div>
+          <h1>益田おすそわけ <span style="font-weight:400">店舗管理</span></h1>
+          <span class="sub">余り物の告知を登録・更新できます</span>
+        </div>
+      </div>
+      <nav class="header-nav" aria-label="メインナビゲーション">
+        <a href="index.html">告知を見る</a>
+        <a href="store.html" class="active" aria-current="page">店舗の方はこちら</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice" role="note">
+      ⚙️ これは<strong>プロトタイプ（手入力運用）</strong>です。データはこの端末のブラウザ内にのみ保存されます。
+      本番運用ではログイン認証と Firebase 接続に切り替えます。
+      <strong>告知はその日限り有効</strong>です（翌日に自動クリーンアップされます）。
+    </div>
+
+    <div class="admin-layout">
+
+      <!-- 告知の登録フォーム -->
+      <section class="panel" aria-labelledby="offerFormHeading">
+        <h2 id="offerFormHeading">📝 余り物の告知を登録する</h2>
+        <form id="offerForm" novalidate>
+          <div class="form-grid">
+
+            <div class="field full">
+              <label for="storeSelect">店舗 <span class="req" aria-label="必須">*</span></label>
+              <select id="storeSelect" required aria-required="true"></select>
+              <span class="hint">店舗がない場合は下の「店舗を追加」から登録してください。</span>
+            </div>
+
+            <div class="field full">
+              <label for="title">商品名 <span class="req" aria-label="必須">*</span></label>
+              <input
+                type="text" id="title"
+                placeholder="例）日替わり弁当（から揚げ）"
+                required aria-required="true"
+                autocomplete="off"
+                list="titleSuggestions"
+              />
+              <!-- datalist でサジェスト（よく使う商品名） -->
+              <datalist id="titleSuggestions">
+                <option value="日替わり弁当">
+                <option value="日替わり弁当（から揚げ）">
+                <option value="日替わり弁当（魚フライ）">
+                <option value="お惣菜セット（3品）">
+                <option value="焼きたてパン詰め合わせ">
+                <option value="クロワッサン詰め合わせ">
+                <option value="食パン（1斤）">
+                <option value="海鮮丼">
+                <option value="お刺身盛り合わせ">
+                <option value="スイーツ詰め合わせ">
+                <option value="ケーキカット（盛り合わせ）">
+                <option value="おにぎりセット">
+                <option value="定食（本日のランチ）">
+              </datalist>
+              <!-- クイック入力チップ -->
+              <div class="suggest-list" aria-label="商品名のクイック入力">
+                <button type="button" class="suggest-chip" data-val="日替わり弁当（から揚げ）">日替わり弁当</button>
+                <button type="button" class="suggest-chip" data-val="焼きたてパン詰め合わせ">パン詰め合わせ</button>
+                <button type="button" class="suggest-chip" data-val="お惣菜セット（3品）">お惣菜セット</button>
+                <button type="button" class="suggest-chip" data-val="海鮮丼">海鮮丼</button>
+                <button type="button" class="suggest-chip" data-val="おにぎりセット">おにぎりセット</button>
+                <button type="button" class="suggest-chip" data-val="スイーツ詰め合わせ">スイーツ</button>
+              </div>
+            </div>
+
+            <div class="field full">
+              <label for="category">カテゴリ</label>
+              <select id="category" aria-label="カテゴリを選択"></select>
+            </div>
+
+            <div class="field full">
+              <label for="description">ひとこと説明</label>
+              <textarea id="description" placeholder="例）多めに作りすぎました。数量限定です。"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="originalPrice">通常価格（円）</label>
+              <input type="number" id="originalPrice" min="0" step="10" placeholder="650" />
+              <span class="hint">割引率の自動計算に使います（任意）</span>
+            </div>
+            <div class="field">
+              <label for="price">販売価格（円）<span class="req" aria-label="必須">*</span></label>
+              <input type="number" id="price" min="0" step="10" placeholder="350" required aria-required="true" />
+            </div>
+
+            <div class="field">
+              <label for="quantity">数量 <span class="req" aria-label="必須">*</span></label>
+              <input type="number" id="quantity" min="1" step="1" placeholder="5" required aria-required="true" />
+              <span class="hint">残り個数として表示されます</span>
+            </div>
+            <div class="field">
+              <label>受取時間（ピックアップ）</label>
+              <div class="time-range">
+                <input type="time" id="pickupFrom" aria-label="受取開始時間" />
+                <span aria-hidden="true">〜</span>
+                <input type="time" id="pickupTo" aria-label="受取終了時間" />
+              </div>
+              <span class="hint">例）17:00〜19:30</span>
+            </div>
+
+          </div>
+
+          <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary">＋ この内容で告知する</button>
+            <button type="button" class="btn btn-ghost" id="resetFormBtn">クリア</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 店舗の追加 -->
+      <section class="panel" aria-labelledby="storeFormHeading">
+        <h2 id="storeFormHeading">🏪 店舗を追加する</h2>
+        <form id="storeForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="newStoreName">店舗名 <span class="req" aria-label="必須">*</span></label>
+              <input type="text" id="newStoreName" placeholder="例）益田食堂 いろり" required aria-required="true" />
+            </div>
+            <div class="field">
+              <label for="newStoreArea">エリア</label>
+              <select id="newStoreArea" aria-label="エリアを選択"></select>
+            </div>
+            <div class="field full">
+              <label for="newStoreTel">電話番号</label>
+              <input type="tel" id="newStoreTel" placeholder="0856-00-0000" autocomplete="tel" />
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <button type="submit" class="btn btn-outline">＋ 店舗を登録</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 登録済みの告知一覧（在庫管理） -->
+      <section class="panel" aria-labelledby="adminListHeading">
+        <h2 id="adminListHeading">📋 登録済みの告知（在庫管理）</h2>
+        <p class="hint" style="margin-top:-8px; margin-bottom:12px;">
+          「<strong>1つ売れた</strong>」で在庫を1減らせます。在庫が0になると自動で<strong>売り切れ</strong>表示になり、閲覧ページに即反映されます。
+          告知は<strong>本日限り有効</strong>で、翌日には自動的にクリーンアップされます。
+        </p>
+        <div class="admin-list" id="adminList" aria-live="polite" aria-label="告知一覧"></div>
+      </section>
+
+      <!-- プロトタイプ操作 -->
+      <section class="panel" style="background:#f9faf9;" aria-label="プロトタイプ操作">
+        <h2 style="color:var(--muted); font-size:14px;">🧪 プロトタイプ操作</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="resetAllBtn">
+          サンプルデータに戻す（全リセット）
+        </button>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>益田おすそわけ ｜ 店舗管理（プロトタイプ版）</p>
+  </footer>
+
+  <!-- トースト通知コンテナ -->
+  <div id="toastContainer" aria-live="assertive" aria-atomic="true"></div>
+
+  <script src="assets/js/store-data.js"></script>
+  <script>
+    // クイック入力チップのイベント（admin.js 読み込み前に設定）
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.suggest-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var titleInput = document.getElementById('title');
+          if (titleInput) {
+            titleInput.value = btn.getAttribute('data-val') || '';
+            titleInput.focus();
+          }
+        });
+      });
+    });
+  </script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

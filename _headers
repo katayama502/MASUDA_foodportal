@@ -1,0 +1,33 @@
+# ============================================================
+# 益田おすそわけ（MASUDA_foodportal）— Netlify _headers ファイル
+# netlify.toml の [[headers]] と併用してセキュリティを強化します。
+# _headers ファイルは netlify.toml より優先されるため、
+# ページ固有の上書きをここで管理します。
+# ============================================================
+
+# ------ 全ページ共通ヘッダー --------------------------------
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-XSS-Protection: 1; mode=block
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.gstatic.com https://www.googleapis.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com; frame-ancestors 'none';
+
+# ------ 公開ページ（告知一覧）-------------------------------
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# ------ 店舗管理ページ（認証後に使用） ----------------------
+/store.html
+  Cache-Control: no-store, no-cache, must-revalidate
+  # 店舗管理ページはキャッシュさせない（将来の認証導入を考慮）
+
+# ------ 静的アセット（CSS / JS）----------------------------
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# ------ Firestore ルール等のソースファイルは公開しない ------
+/firestore.rules
+  X-Robots-Tag: noindex, nofollow

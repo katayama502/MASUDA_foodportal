@@ -1,0 +1,39 @@
+rules_version = '2';
+
+// 益田おすそわけ — Firestore セキュリティルール（本番移行時に使用）
+// 設計方針:
+//   - 告知の「閲覧」は誰でも可能（ログイン不要の要件を満たす）
+//   - 告知の「登録・更新・削除」はログイン済みの店舗オーナーのみ
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 店舗情報
+    match /stores/{storeId} {
+      allow read: if true;                                   // 店名などは公開
+      allow create: if request.auth != null
+                    && request.resource.data.ownerUid == request.auth.uid;
+      allow update, delete: if request.auth != null
+                    && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // 余り物の告知
+    match /offers/{offerId} {
+      // 閲覧は誰でも可（ログイン不要）
+      allow read: if true;
+
+      // 作成: ログイン済みで、自分が所有する店舗に紐づく告知のみ
+      allow create: if request.auth != null
+                    && isOwnerOfStore(request.resource.data.storeId);
+
+      // 更新・削除: その告知の店舗オーナーのみ
+      allow update, delete: if request.auth != null
+                    && isOwnerOfStore(resource.data.storeId);
+    }
+
+    // 指定した店舗のオーナーかどうか
+    function isOwnerOfStore(storeId) {
+      return get(/databases/$(database)/documents/stores/$(storeId)).data.ownerUid
+             == request.auth.uid;
+    }
+  }
+}
